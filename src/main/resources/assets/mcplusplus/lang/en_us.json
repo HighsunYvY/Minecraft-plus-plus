@@ -1,0 +1,18 @@
+{
+  "effect.mcplusplus.tetanus": "Tetanus",
+  "copper.mcplus.stage.0": "Fresh",
+  "copper.mcplus.stage.1": "Exposed",
+  "copper.mcplus.stage.2": "Weathered",
+  "copper.mcplus.stage.3": "Oxidized",
+  "copper.mcplus.wax": "Wax  %s/%s",
+  "copper.mcplus.wear": "Extra wear chance  %s%%",
+  "copper.mcplus.speed": "Mining speed  %s%%",
+  "copper.mcplus.chance": "Tetanus  %s%% · %s s",
+  "copper.mcplus.full": "Already fully waxed",
+  "copper.mcplus.clean": "Nothing to scrape",
+  "copper.mcplus.waxed": "Waxed %s",
+  "copper.mcplus.unwaxed": "Removed wax from %s",
+  "copper.mcplus.scraped": "Scraped %s",
+  "copper.mcplus.gone": "Wax depleted · %s",
+  "copper.mcplus.low": "10 wax uses left · %s"
+}

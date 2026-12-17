@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "mcplusplus",
+  "version": "${version}",
+  "name": "Minecraft++",
+  "description": "逐步扩展原版玩法的独立模组。非官方项目，未经 Mojang 或 Microsoft 批准，与其无关联。",
+  "authors": ["HighsunYvY"],
+  "license": "MIT",
+  "environment": "*",
+  "mixins": ["mcplusplus.mixins.json", {"config": "mcplusplus.client.mixins.json", "environment": "client"}],
+  "entrypoints": {
+    "main": ["dev.mcplusplus.McPlusPlus"],
+    "client": ["dev.mcplusplus.client.McPlusPlusClient"]
+  },
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}",
+    "java": ">=25",
+    "fabric-api": ">=${api}"
+  }
+}

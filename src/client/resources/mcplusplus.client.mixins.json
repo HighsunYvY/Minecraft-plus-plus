@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "dev.mcplusplus.client.copper.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ArmorTintMixin",
+    "ItemTintMixin",
+    "UseMixin", "MiningMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

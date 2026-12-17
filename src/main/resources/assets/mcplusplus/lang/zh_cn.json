@@ -1,0 +1,18 @@
+{
+  "effect.mcplusplus.tetanus": "破伤风",
+  "copper.mcplus.stage.0": "新制",
+  "copper.mcplus.stage.1": "斑驳",
+  "copper.mcplus.stage.2": "锈蚀",
+  "copper.mcplus.stage.3": "完全氧化",
+  "copper.mcplus.wax": "蜡层  %s/%s",
+  "copper.mcplus.wear": "额外磨损概率  %s%%",
+  "copper.mcplus.speed": "挖掘速度  %s%%",
+  "copper.mcplus.chance": "破伤风  %s%% · %s 秒",
+  "copper.mcplus.full": "蜡层已满",
+  "copper.mcplus.clean": "无需刮除",
+  "copper.mcplus.waxed": "已为%s涂蜡",
+  "copper.mcplus.unwaxed": "已去除%s的蜡层",
+  "copper.mcplus.scraped": "已刮除%s的一层铜锈",
+  "copper.mcplus.gone": "%s的蜡层已耗尽",
+  "copper.mcplus.low": "%s的蜡层还剩 10 次"
+}

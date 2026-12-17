@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "dev.mcplusplus.copper.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "WearMixin",
+    "PlayerMixin",
+    "LivingMixin",
+    "PierceMixin",
+    "RepairMixin",
+    "GrindMixin",
+    "AnvilMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

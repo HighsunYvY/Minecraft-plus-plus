@@ -1,0 +1,85 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+group = project.maven_group
+version = project.mod_version + '+mc' + project.minecraft_version
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        mcplusplus {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    testImplementation platform('org.junit:junit-bom:5.13.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+def metadata = [version: project.version, minecraft: project.minecraft_version,
+                loader: project.loader_version, api: project.fabric_api_version]
+processResources {
+    inputs.properties(metadata)
+    filteringCharset = 'UTF-8'
+    filesMatching('fabric.mod.json') { expand(metadata) }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    withSourcesJar()
+}
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+test { useJUnitPlatform() }
+
+tasks.withType(Jar).configureEach {
+    from('LICENSE')
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+def modJar = tasks.named('jar', Jar).flatMap { it.archiveFile }
+def expectedVersion = project.version.toString()
+tasks.register('verifyModJar') {
+    group = 'verification'
+    description = 'Check release metadata, common and client entrypoints, and jar contents.'
+    inputs.file(modJar)
+    doLast {
+        new java.util.zip.ZipFile(modJar.get().asFile).withCloseable { zip ->
+            def descriptor = zip.getEntry('fabric.mod.json')
+            assert descriptor != null
+            def mod = new groovy.json.JsonSlurper().parse(zip.getInputStream(descriptor))
+            assert mod.id == 'mcplusplus' && mod.version == expectedVersion
+            assert mod.depends.minecraft == metadata.minecraft
+            assert mod.license == 'MIT'
+            assert zip.getEntry('LICENSE') != null
+            ['main', 'client'].each { side ->
+                assert mod.entrypoints[side]
+                mod.entrypoints[side].each { name ->
+                    assert zip.getEntry(name.replace('.', '/') + '.class') != null
+                }
+            }
+            assert !zip.entries().any { it.name.startsWith('net/minecraft/') || it.name.endsWith('Test.class') }
+        }
+    }
+}
+check.dependsOn 'verifyModJar'
+
+tasks.register('releaseJar', Sync) {
+    group = 'build'
+    description = 'Run checks and stage only the installable mod jar.'
+    dependsOn 'build'
+    from modJar
+    into layout.buildDirectory.dir('release')
+}
